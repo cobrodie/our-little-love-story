@@ -583,3 +583,25 @@ button:hover {
     }
 
 }
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.music-player button {
+    background: #795548;
+    color: #fff8ed;
+    border: 1px solid #c9a982;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.music-player button:hover {
+    background: #5d4037;
+}

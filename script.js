@@ -11,6 +11,23 @@ const backgroundMusic = new Audio("assets/audio/our-song.mp3.mp3");
 
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.35;
+const musicToggle = document.getElementById("musicToggle");
+
+musicToggle.addEventListener("click", function () {
+
+    if (backgroundMusic.paused) {
+
+        backgroundMusic.play();
+        musicToggle.textContent = "♫ Pause Music";
+
+    } else {
+
+        backgroundMusic.pause();
+        musicToggle.textContent = "♫ Play Music";
+
+    }
+
+});
 
 // =====================================
 // OUR PERSONAL LOVE STORY
