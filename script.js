@@ -172,6 +172,7 @@ let currentChapter = 0;
 // OPEN THE ENVELOPE
 
 openButton.addEventListener("click", function () {
+    
     backgroundMusic.play();
 
     openButton.disabled = true;
