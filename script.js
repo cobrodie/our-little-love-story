@@ -6,6 +6,11 @@
 const envelope = document.getElementById("envelope");
 const openButton = document.getElementById("openButton");
 const welcomeScreen = document.querySelector(".welcome-screen");
+// Background soundtrack
+const backgroundMusic = new Audio("assets/audio/our-song.mp3.mp3");
+
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.35;
 
 // =====================================
 // OUR PERSONAL LOVE STORY
@@ -150,6 +155,7 @@ let currentChapter = 0;
 // OPEN THE ENVELOPE
 
 openButton.addEventListener("click", function () {
+    backgroundMusic.play();
 
     openButton.disabled = true;
 
