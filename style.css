@@ -1,0 +1,585 @@
+/* =================================
+   OUR LITTLE LOVE STORY
+   Vintage Scrapbook Theme
+================================= */
+
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e8d9c5;
+    background-image:
+        radial-gradient(#cbb99e 0.7px, transparent 0.7px);
+    background-size: 8px 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Cormorant Garamond', serif;
+    color: #634b3c;
+}
+
+/* MAIN WELCOME SCREEN */
+
+.welcome-screen {
+    width: 90%;
+    max-width: 600px;
+    min-height: 650px;
+
+    padding: 55px 25px;
+
+    background-color: #f8f0e3;
+
+    border: 1px solid #d5c2a7;
+    box-shadow: 0 10px 35px rgba(80, 55, 35, 0.18);
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* FLORAL DECORATION */
+
+.decoration {
+    font-size: 45px;
+    color: #b77c79;
+    margin-bottom: 15px;
+}
+
+/* INTRODUCTION */
+
+.intro-text {
+    font-size: 16px;
+    letter-spacing: 2px;
+    font-style: italic;
+    color: #9b7864;
+
+    margin-bottom: 45px;
+}
+
+/* ENVELOPE */
+
+.envelope-container {
+    width: 260px;
+    height: 180px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+.envelope {
+    width: 250px;
+    height: 155px;
+
+    position: relative;
+
+    background-color: #c99f83;
+
+    box-shadow: 0 8px 18px rgba(70, 45, 30, 0.2);
+
+    transition: transform 0.5s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+/* LETTER INSIDE ENVELOPE */
+
+.letter {
+    width: 85%;
+    height: 125px;
+
+    background-color: #fffaf0;
+
+    position: absolute;
+    left: 7.5%;
+    top: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1;
+}
+
+.letter p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+    color: #985e5b;
+}
+
+/* ENVELOPE FRONT */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background-color: #d5ad91;
+
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+/* ENVELOPE FLAP */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background-color: #bd8f72;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 65%
+    );
+
+    z-index: 4;
+}
+
+/* MAIN TITLE */
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    font-weight: normal;
+
+    color: #925d59;
+
+    margin-bottom: 15px;
+}
+
+/* SUBTITLE */
+
+.subtitle {
+    max-width: 350px;
+
+    font-size: 19px;
+    line-height: 1.6;
+
+    color: #8c7562;
+
+    margin-bottom: 30px;
+}
+
+/* OPEN BUTTON */
+
+button {
+    padding: 13px 32px;
+
+    background-color: #a66f6b;
+    color: #fffaf0;
+
+    border: 1px solid #a66f6b;
+    border-radius: 3px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #895652;
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 12px rgba(80, 40, 40, 0.2);
+}
+
+/* FOOTER */
+
+.footer-text {
+    position: absolute;
+    bottom: 20px;
+
+    font-size: 14px;
+    font-style: italic;
+
+    color: #a38c78;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 480px) {
+
+    .welcome-screen {
+        width: 92%;
+        min-height: 600px;
+        padding: 35px 15px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    .envelope-container {
+        transform: scale(0.9);
+    }
+
+    .intro-text {
+        font-size: 14px;
+    }
+
+}
+/* =================================
+   ENVELOPE OPENING ANIMATION
+================================= */
+
+.envelope-flap {
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opened .letter {
+    transform: translateY(-90px);
+    transition: transform 1s ease 0.5s;
+}
+
+
+/* =================================
+   STORYBOOK PAGE
+================================= */
+
+.story-container {
+
+    width: 100%;
+    max-width: 450px;
+
+    animation: fadeIn 1.2s ease;
+
+}
+
+.story-decoration {
+
+    font-size: 45px;
+    color: #b77c79;
+
+    margin-bottom: 20px;
+
+}
+
+.chapter-label {
+
+    font-size: 15px;
+    letter-spacing: 4px;
+
+    color: #a17c64;
+
+    margin-bottom: 15px;
+
+    text-transform: uppercase;
+
+}
+
+.story-container h1 {
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+
+    color: #925d59;
+
+    margin-bottom: 20px;
+
+}
+
+.paper-divider {
+
+    color: #bd9580;
+    margin: 25px 0;
+
+}
+
+.story-message {
+
+    font-size: 21px;
+    line-height: 1.9;
+
+    color: #765d4c;
+
+    white-space: pre-line;
+
+    margin: 25px auto;
+
+    max-width: 390px;
+
+}
+
+.story-footer {
+
+    margin-top: 40px;
+
+    font-size: 15px;
+    font-style: italic;
+
+    color: #a38c78;
+
+}
+
+.signature {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 30px;
+
+    color: #a66f6b;
+
+    margin: 30px 0;
+
+}
+
+
+/* =================================
+   PAGE TRANSITION
+================================= */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* MOBILE ADJUSTMENTS */
+
+@media screen and (max-width: 480px) {
+
+    .story-container h1 {
+
+        font-size: 39px;
+
+    }
+
+    .story-message {
+
+        font-size: 18px;
+
+    }
+
+}/* =================================
+   VINTAGE MEMORY GALLERY
+================================= */
+
+.memory-gallery {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px 15px;
+
+    max-width: 390px;
+
+    margin: 35px auto;
+
+    padding: 10px;
+
+}
+
+.polaroid {
+
+    background: #fffdf5;
+
+    padding: 10px 10px 25px;
+
+    box-shadow: 2px 5px 12px rgba(65, 45, 30, 0.2);
+
+    transform: rotate(-2deg);
+
+    transition: transform 0.3s ease;
+
+}
+
+.polaroid:nth-child(even) {
+
+    transform: rotate(3deg);
+
+}
+
+.polaroid:hover {
+
+    transform: rotate(0deg) scale(1.05);
+
+}
+
+.polaroid img {
+
+    width: 100%;
+
+    height: 145px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+.polaroid p {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 19px;
+
+    color: #92665d;
+
+    text-align: center;
+
+    margin-top: 12px;
+
+}
+
+.tilted {
+
+    transform: rotate(4deg);
+
+}
+
+
+/* MOBILE GALLERY */
+
+@media screen and (max-width: 480px) {
+
+    .memory-gallery {
+
+        gap: 18px 12px;
+
+    }
+
+    .polaroid img {
+
+        height: 120px;
+
+    }
+
+    .polaroid p {
+
+        font-size: 16px;
+
+    }
+
+}
+/* =================================
+   RELATIONSHIP COUNTER
+================================= */
+
+.relationship-counter {
+
+    margin: 20px auto;
+
+    padding: 20px;
+
+    width: 85%;
+
+    background-color: #efe2cf;
+
+    border: 1px dashed #b99a7d;
+
+    box-shadow: 2px 3px 8px rgba(80, 55, 35, 0.1);
+
+}
+
+.relationship-counter p {
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    color: #94735e;
+
+}
+
+.relationship-counter h2 {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 65px;
+
+    font-weight: normal;
+
+    color: #a66f6b;
+
+    margin: 5px 0;
+
+}/* =================================
+   THE VERY LAST PAGE
+================================= */
+
+.last-page {
+
+    width: 100%;
+    min-height: 500px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    animation: fadeIn 2s ease;
+
+}
+
+.last-page h1 {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 65px;
+
+    font-weight: normal;
+
+    color: #925d59;
+
+    text-align: center;
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .last-page h1 {
+        font-size: 52px;
+    }
+
+}
